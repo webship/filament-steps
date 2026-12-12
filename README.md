@@ -485,6 +485,10 @@ Every page a step touches was opened in a real browser first, and the step was w
 
 Not covered: the panel's release line 4 and earlier (its markup differs), a panel in a language other than English (the steps read the panel's English labels where a control has no other name: "Filter", "Apply filters", "Delete", "Sign out"), the query builder filter (its rules are added constraint by constraint; a filter step sets a filter by its label), a date picker the panel draws itself (`native(false)`: the steps type into the browser's own date and date-time inputs), a panel's own plugins, and the custom pages and widgets an app draws itself (the steps read the panel's components).
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT
