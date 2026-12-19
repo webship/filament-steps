@@ -49,9 +49,8 @@ Feature: Selected rows, bulk actions, row actions, modals and slide-overs
     When I set "Shipping notes" to "Left at the front desk."
     And I press "Ship & notify customer" in the modal footer
     Then I should see the success notification "Order shipped & customer notified"
-    # The button of the footer ships the order and leaves the slide-over open.
-    When I close the open modal
-    Then the "Ship" slide-over should be closed
+    # The button of the footer ships the order and closes the slide-over.
+    And the "Ship" slide-over should be closed
     And the "WS-TEST-0001" row should show "Shipped" in the "Status" column
     And the "WS-TEST-0001" row should offer the "Deliver" action
     When I open "WS-TEST-0001" from the list

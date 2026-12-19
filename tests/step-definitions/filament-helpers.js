@@ -461,14 +461,21 @@ async function findPanelField(world, label, { within = null, timeout } = {}) {
       const norm = (s) => (s || '').replace(/\*/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
       const wanted = norm(label);
       const wrappers = [...root.querySelectorAll('[data-field-wrapper]')];
+      // The text a person sees: the " (required)" the form writes for screen readers only
+      // (Filament 5.12 and later) left out, as the "*" is.
+      const seen = (el) => {
+        const copy = el.cloneNode(true);
+        copy.querySelectorAll('.fi-sr-only, .sr-only').forEach((hidden) => hidden.remove());
+        return copy.textContent;
+      };
       const labelOf = (w) => {
         // The wrapper's own label: not the label of a field nested in it. A label the form hides
         // (a repeater, a builder) is still there for screen readers, as the field's labelling element.
         const own = [...w.querySelectorAll('.fi-fo-field-label-content, .fi-fo-field-label')].find((el) => el.closest('[data-field-wrapper]') === w);
-        if (own) return own.textContent;
+        if (own) return seen(own);
         const group = [...w.querySelectorAll('[aria-labelledby]')].find((el) => el.closest('[data-field-wrapper]') === w);
         const by = group && document.getElementById(group.getAttribute('aria-labelledby').split(/\s+/)[0]);
-        return by ? by.textContent : '';
+        return by ? seen(by) : '';
       };
       const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 || r.height > 0; };
       const all = wrappers.map((w, index) => ({ index, label: norm(labelOf(w)), shown: shown(w) }));
