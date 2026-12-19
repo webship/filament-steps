@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/filament-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/filament-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/filament-steps) · [GitHub](https://github.com/webship/filament-steps) · [Issues](https://github.com/webship/filament-steps/issues) · [Releases](https://github.com/webship/filament-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/filament-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing admin panels built with Filament on a
 Laravel app, with [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD
 browser automation harness built on Playwright and Cucumber-js.
@@ -201,10 +205,14 @@ Not tested: registration and new teams of the app panel, its email verification 
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/filament-steps
+npm install --save-dev webship-js @webship-js/filament-steps
 ```
 
 npm installs `@webship-js/laravel-steps` with it. List only this pack's step files in `cucumber.js`: it loads the Laravel pack's itself. A project that also lists the Laravel pack's glob is fine while npm installed one copy of it (Node loads a file once); a second, nested copy (the project pins another release line of the Laravel pack) would register every Laravel step twice, so drop that glob then.
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-filament`](https://webship.co/docs/webship-workspace/1.0.x/plugins/filament) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-filament#install).
 
 ## Quick start
 
@@ -280,6 +288,17 @@ Text, links, buttons, dialogs, the status code of a page and the accessibility a
   - a list that searches the server shows its options once the search is answered; an upload is held once the file is uploaded; the global search answers the text that was typed.
 - **The open modal first.** A field, a button or a text is looked for in the newest open modal, else on the page; webship-js's own modal steps (`I click "..." in the modal`) read the panel's open modal too.
 - **Failures say what was found.** `Expected the "Processing" tab of the list to be chosen, but it is not chosen.`, `The list counts 3 products, not 4.` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Filament (the build makes them with its own tools).
+
+| User | Role in Filament | What they can do |
+| --- | --- | --- |
+| `administrator` | verified (canAccessPanel) | Uses the panel |
+| `unverified` | not verified | Refused the panel |
+
+Roles as Filament documents them: https://filamentphp.com/docs/4.x/users/overview
 
 ## Accounts
 
